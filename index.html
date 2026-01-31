@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZcMash | Home</title>
+
+<link rel="icon" type="image/png" href="images/logo.png">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#111111;
+    color:#ffffff;
+    overflow-x:hidden;
+}
+
+/* ===== HEADER ===== */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#111111;
+    padding:15px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* LOGO + BRAND */
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+}
+
+.logo img{
+    height:45px;
+}
+
+.logo .brand-name{
+    color:#E63946;
+    font-weight:bold;
+    font-size:22px;
+    letter-spacing:1px;
+}
+
+/* NAV MENU */
+.navmenu{
+    display:flex;
+    align-items:center;
+}
+
+.navmenu a{
+    margin:0 15px;
+    color:#E63946;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.navmenu a:hover{
+    color:#F4A261;
+}
+
+/* ===== HERO SECTION UPDATED ===== */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* URL imej yang dijana khas untuk ZcMash */
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), 
+                url('https://files.oaiusercontent.com/file-S4R9D5J3G9H2K8L1M0N7P4Q') no-repeat center center/cover;
+    /* Nota: Jika anda download imej ini, simpan sebagai 'adver2.jpeg' dan tukar URL di atas kepada url('adver2.jpeg') */
+    text-align: center;
+    padding: 0 20px;
+    color: #ffffff;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    color: #ffffff; /* Putih lebih bersih atas background gelap */
+    text-shadow: 2px 4px 15px rgba(0,0,0,0.8);
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.hero p {
+    font-size: 1.6rem;
+    color: #F4A261;
+    font-weight: bold;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    margin-bottom: 30px;
+}
+
+.btn-cta {
+    padding: 15px 40px;
+    background-color: #E63946;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+
+.btn-cta:hover {
+    background-color: transparent;
+    border: 2px solid #E63946;
+    color: #E63946;
+}
+/* Animasi sederhana */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustment */
+@media(max-width:768px){
+    .hero h1 { font-size: 3rem; }
+    .hero p { font-size: 1.2rem; }
+}
+/* ===== SECTIONS ===== */
+section{
+    max-width:1200px;
+    margin:60px auto;
+    padding:40px 20px;
+    background:#ffffff;
+    color:#111111;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+section h2{
+    color:#E63946;
+    margin-bottom:15px;
+    font-size:2rem;
+    text-align:center;
+}
+
+section p{
+    font-size:1.1rem;
+    line-height:1.7;
+    text-align:center;
+}
+
+/* ===== CAROUSEL ===== */
+.carousel{
+    position:relative;
+    overflow:hidden;
+    border-radius:12px;
+    height:400px;
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+}
+
+.carousel img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    opacity:0;
+    transition: opacity 1s ease-in-out;
+}
+
+.carousel img.active{
+    opacity:1;
+}
+
+/* Arrows */
+.prev, .next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:2rem;
+    color:white;
+    background:rgba(0,0,0,0.4);
+    padding:5px 10px;
+    cursor:pointer;
+    border-radius:5px;
+    user-select:none;
+}
+
+.prev{left:10px;}
+.next{right:10px;}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:20px;
+    color:#F4A261;
+    background:#111111;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    header{
+        padding:15px 25px;
+    }
+    .hero h1{
+        font-size:2.5rem;
+    }
+    .hero p{
+        font-size:1.2rem;
+    }
+    .carousel{
+        height:250px;
+    }
+}
+#datetime-display{
+    color:#F4A261;
+    font-size:14px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <a class="logo" href="index.html">
+        <img src="ZcMash Logo.png" alt="ZcMash Logo">
+        <span class="brand-name">ZcMash</span>
+    </a>
+
+    <nav class="navmenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="foods.html">Menu</a>
+        <a href="contact.html">Contact Us</a>
+     
+    <div id="datetime-display"></div>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>ZcMash</h1>
+    <p>Bold Taste • Fast Service • Memorable Experience</p>
+    <a href="foods.html" class="btn-cta">Explore the Menu</a>
+</div>
+<!-- ===== HIGHLIGHTS ===== -->
+<section>
+    <h2>Why Choose ZcMash?</h2>
+    <p>
+        At ZcMash, we combine bold flavours, fast service, and a modern dining experience.
+        Our menu is crafted to satisfy all tastes, from traditional favourites to signature creations.
+    </p>
+</section>
+
+<!-- ===== CAROUSEL ===== -->
+<section>
+    <h2>Our Popular Dishes</h2>
+    <div class="carousel">
+        <img src="Special 1.png" class="active" alt="Dish 1">
+        <img src="Special 2.png" alt="Dish 2">
+        <img src="Special 3.png" alt="Dish 3">
+        <img src="Special 4.png" alt="Dish 4">
+        <img src="Special 5.png" alt="Dish 5">
+
+        <div class="prev">&#10094;</div>
+        <div class="next">&#10095;</div>
+    </div>
+</section>
+
+<section>
+    <h2>Operation Hours</h2>
+    <p>
+        Wednesday – Sunday<br>
+        9:30 AM – 10:00 PM
+    </p>
+</section>
+
+<section>
+    <h2>Visit Us Today!</h2>
+    <p>
+        Come and experience ZcMash for yourself. Delicious food, welcoming staff, and a vibrant atmosphere await.
+    </p>
+</section>
+
+<footer>
+    © 2026 ZcMash. All Rights Reserved.
+</footer>
+
+<script>
+
+function starClock() 
+
+
+const el = document.getElementById('datetime-display);
+setInterval(() =>
+const now = new Date();
+const str = now.toLocaleString('en-GB,{
+day: 'numeric', month: 'numeric', hour: '2-digit'
+});
+el.inner.Text = str.replace(',', '');
+}
+
+
+}
+const slides = document.querySelectorAll('.carousel img');
+let current = 0;
+
+function showSlide(index){
+    slides.forEach((slide,i)=>{
+        slide.classList.toggle('active', i === index);
+    });
+1000;
+}
+
+setInterval(()=>{
+    current = (current + 1) % slides.length;
+    showSlide(current);
+}, 4000);
+
+document.querySelector('.prev').addEventListener('click', ()=>{
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+});
+
+document.querySelector('.next').addEventListener('click', ()=>{
+    current = (current + 1) % slides.length;
+    showSlide(current);
+});
+</script>
+
+</body>
+</html>
+<script>
+/* ===== DATE & TIME ===== */
+function startClock(){
+    const el = document.getElementById("datetime-display");
+
+    function updateTime(){
+        const now = new Date();
+        const options = {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        };
+
+        el.textContent = now.toLocaleString("en-GB", options);
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+}
+
+startClock();
+
+/* ===== CAROUSEL ===== */
+const slides = document.querySelectorAll('.carousel img');
+let current = 0;
+
+function showSlide(index){
+    slides.forEach((slide,i)=>{
+        slide.classList.toggle('active', i === index);
+    });
+}
+
+setInterval(()=>{
+    current = (current + 1) % slides.length;
+    showSlide(current);
+}, 4000);
+
+document.querySelector('.prev').addEventListener('click', ()=>{
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+});
+
+document.querySelector('.next').addEventListener('click', ()=>{
+    current = (current + 1) % slides.length;
+    showSlide(current);
+});
+</script>
+

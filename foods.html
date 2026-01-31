@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZcMash | Food Menu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
+body{background:#111;color:#fff;}
+
+/* HEADER */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#111;
+    padding:15px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* LOGO */
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+}
+.logo img{height:45px;}
+.logo span{color:#E63946;font-weight:bold;font-size:22px;}
+
+/* NAV MENU */
+.navmenu{
+    display:flex;
+    align-items:center;
+}
+.navmenu a{
+    margin:0 15px;
+    color:#E63946;
+    font-weight:bold;
+    text-decoration:none;
+}
+.navmenu a:hover{color:#F4A261;}
+
+/* DROPDOWN */
+.dropdown{
+    position:relative;
+    display:inline-block;
+}
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    background:#111;
+    min-width:160px;
+    border-radius:6px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.7);
+    z-index:9999;
+}
+.dropdown-content a{
+    display:block;
+    padding:12px 20px;
+    color:#F4A261;
+    text-decoration:none;
+}
+.dropdown-content a:hover{background:#222;}
+.dropdown:hover .dropdown-content{display:block;}
+.dropdown > a:hover{color:#F4A261;}
+
+/* CONTENT */
+section{
+    max-width:1200px;
+    margin:140px auto 60px;
+    padding:40px;
+    background:#fff;
+    color:#111;
+    border-radius:12px;
+}
+h2{text-align:center;color:#E63946;margin-bottom:25px;}
+
+/* MENU GRID */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.menu-card{
+    background:#111;
+    border-radius:12px;
+    overflow:hidden;
+}
+.menu-card img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+.menu-card .info{
+    padding:15px;
+    text-align:center;
+}
+.menu-card h3{color:#E63946;}
+.menu-card p{color:#F4A261;font-size:0.95rem;}
+
+/* FOOTER */
+footer{text-align:center;padding:20px;color:#F4A261;}
+
+#datetime-display{
+    color:#F4A261;
+    font-size:14px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        <img src="ZcMash Logo.png" alt="ZcMash Logo">
+        <span>ZcMash</span>
+    </a>
+    <nav class="navmenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+
+        <div class="dropdown">
+            <a href="foods.html">Menu</a>
+            <div class="dropdown-content">
+                <a href="foods.html">Food</a>
+                <a href="beverages.html">Beverages</a>
+            </div>
+         </div>
+<div id="datetime-display"></div>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+</header>
+
+<!-- ===== BREAKFAST SECTION ===== -->
+<section>
+    <h2>Breakfast</h2>
+    <div class="menu-grid">
+
+        <div class="menu-card">
+            <img src="breakfast food 1.png" alt="Pancakes">
+            <div class="info">
+                <h3>Fluffy Pancakes</h3>
+                <p>Served with maple syrup and fresh fruits</p>
+                <p>RM8.00</p>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="breakfast food 2.png" alt="Omelette">
+            <div class="info">
+                <h3>Cheese Omelette</h3>
+                <p>Eggs with cheese, herbs, and veggies</p>
+                <p>RM10.00</p>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="breakfast food 3.png" alt="Toast & Jam">
+            <div class="info">
+                <h3>Turkey bacon toast</h3>
+                <p>Buttered toast with turkey bacon</p>
+                <p>RM14.00</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===== LUNCH & DINNER SECTION ===== -->
+<section>
+    <h2>Lunch & Dinner</h2>
+    <div class="menu-grid">
+
+        <div class="menu-card">
+            <img src="Special 2.png" alt="Burger">
+            <div class="info">
+                <h3>ZcMash Special Burger</h3>
+                <p>Juicy beef patty with signature sauce</p>
+                <p>RM8.00</p>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="Special 1.png" alt="Chicken">
+            <div class="info">
+                <h3>Monster Beef Burger</h3>
+                <p>BBQ & flavourful</p>
+<p              <p>RM10.50</p>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="Special 3.png" alt="Fries">
+            <div class="info">
+                <h3>Spaghetti Bolognese</h3>
+                <p>Taste like Italy</p>
+                <p>RM12.00</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>© 2026 ZcMash. All Rights Reserved.</footer>
+
+</body>
+</html>
